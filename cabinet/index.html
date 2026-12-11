@@ -329,10 +329,10 @@ a.m .tag{flex:none;font-size:12px;font-weight:800;color:var(--mute);background:#
     var box = el("div", "mats");
     it.materials.forEach(function (m) {
       var a = el("a", "m");
-      a.href = m.url;
+      if (m.url) a.href = m.url;   // в демо ссылок нет
       if (m.kind === "file") { a.setAttribute("download", ""); }
       else if (m.kind !== "site") { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-      a.innerHTML = '<span class="t">' + esc(m.t) + (m.note ? "<small>" + esc(m.note) + "</small>" : "") + '</span><span class="tag">' + (KIND[m.kind] || "") + (m.kind === "file" ? " ↓" : " ↗") + "</span>";
+      a.innerHTML = '<span class="t">' + esc(m.t) + (m.note ? "<small>" + esc(m.note) + "</small>" : "") + '</span><span class="tag">' + (KIND[m.kind] || "") + (!m.url ? "" : m.kind === "file" ? " ↓" : " ↗") + "</span>";
       box.appendChild(a);
     });
     wrap.appendChild(box);
