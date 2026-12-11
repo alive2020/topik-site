@@ -392,9 +392,12 @@ a.m .tag{flex:none;font-size:12px;font-weight:800;color:var(--mute);background:#
           if (!panel) {
             panel = el("div", "panel");
             var fr = document.createElement("iframe");
-            fr.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(it.record.yt) + "?rel=0&modestbranding=1";
+            fr.src = it.record.ks
+              ? "https://kinescope.io/embed/" + encodeURIComponent(it.record.ks)
+              : "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(it.record.yt) + "?rel=0&modestbranding=1";
             fr.title = it.num + ": " + it.title;
-            fr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+            fr.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock";
+            fr.allowFullscreen = true;
             fr.loading = "lazy";
             panel.appendChild(fr);
             rows.insertBefore(panel, btn.parentNode.nextSibling);
@@ -512,7 +515,9 @@ a.m .tag{flex:none;font-size:12px;font-weight:800;color:var(--mute);background:#
 
   // ---------- старт ----------
   function load() {
-    api(DEMO ? "/api/cabinet/demo" : "/api/cabinet").then(function (j) {
+    var asof = new URLSearchParams(location.search).get("asof");
+    var url = DEMO ? "/api/cabinet/demo" : "/api/cabinet" + (asof ? "?asof=" + encodeURIComponent(asof) : "");
+    api(url).then(function (j) {
       if (j.ok) renderCourse(j);
       else if (j.status === 401) { show("v-login"); $("email").focus(); }
       else { show("v-login"); setMsg(ERR.server); }
